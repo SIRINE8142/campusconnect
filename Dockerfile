@@ -34,6 +34,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
+# Base SQLite par défaut — surchargeable avec -e DATABASE_URL=...
+# (K8s l'écrase via le Secret ; doit pointer /app/data si volume monté)
+ENV DATABASE_URL="file:./dev.db"
 
 COPY package.json ./
 # node_modules complets (better-sqlite3 est un module natif déjà
